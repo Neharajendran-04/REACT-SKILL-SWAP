@@ -7,6 +7,7 @@ import Explore from './Pages/Explore'
 import Requests from './Pages/Requests'
 import Dashboard from './Pages/Dashboard'
 import Profile from './Pages/Profile'
+import UserProfile from './Pages/UserProfile'
 
 function App() {
 return (
@@ -19,6 +20,7 @@ return (
         <Route path = '/profile' element = {<Profile />}/>
         <Route path = '/explore' element = {<Explore />}/>
         <Route path = '/requests' element = {<Requests />}/>
+        <Route path=  "/user/:userId" element={<UserProfile />} />
       </Routes>
     </>
   )

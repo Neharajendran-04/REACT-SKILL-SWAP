@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import './Register.css'
 import { useState } from 'react'
 import { getUserApi, setUserApi } from '../services/apiServices'
@@ -6,8 +6,10 @@ import { getUserApi, setUserApi } from '../services/apiServices'
 
 
 function Register() {
+  const navigate = useNavigate()
   const [user, setUser] = useState({ name: "", email: "", password: "", confirmPassword: "" })
   const [passwordError, setPasswordError] = useState('')
+
 
   const saveUser = async (e) => {
     e.preventDefault()
@@ -22,7 +24,10 @@ function Register() {
     const newUser = {
       name: user.name,
       email: user.email,
-      password: user.password
+      password: user.password,
+      credits: 0,
+      profileImage: "",
+      coverImage: "",
     }
 
     try {
@@ -34,6 +39,7 @@ function Register() {
       const response = await setUserApi(newUser)
       if (response.status === 201) {
         alert('Account created successfully!')
+        navigate('/login')
       }
     } catch (error) {
       console.log('Something went wrong. Please try again');

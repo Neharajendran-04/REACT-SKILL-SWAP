@@ -1,480 +1,536 @@
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import DashboardSidebar from '../Components/DashboardSidebar'
 import './Dashboard.css'
+import { getAllSkillsApi, getAllUsersApi, getUserByIdApi } from '../services/apiServices'
+import PersonCard from '../Components/PersonCard'
 
 function Dashboard() {
   const userId = localStorage.getItem('userId')
-  
+
+  const [user, setUser] = useState(null)
+  const [users, setUsers] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [suggestions, setSuggestions] = useState([])
+  const [skills, setSkills] = useState([])
+
+  const getAllUsers = async () => {
+    try {
+      const response = await getAllUsersApi()
+      setUsers(response.data)
+    } catch (error) {
+      console.log("Unable to load user", error)
+    }
+  }
+
+  const getUser = async () => {
+    try {
+      const response = await getUserByIdApi(userId)
+      setUser(response.data)
+    } catch (error) {
+      console.log("Unable to load user", error)
+    } finally {
+      setLoading(false)
+    }
+  }
+  const getSuggestedUsers = () => {
+      const teachNames = user.skillsToTeach.map(skill => skill.name)
+    setSuggestions(users.filter(item => item.id !== user.id && (item?.skillsToLearn?.some(item => teachNames.includes(item)) || item?.skillsToTeach?.some(item => user?.skillsToLearn.includes(item.name)))))
+
+  }
+
+  const getAllSkills = async() => {
+    try{
+      const response =  await getAllSkillsApi()
+    setSkills(response.data)
+    }catch(error){
+      alert('Somehting went wrong!')
+    }
+  }
+
+
+  useEffect(() => {
+    if (userId) {
+      getUser()
+    }
+    getAllUsers()
+    getAllSkills()
+  }, [userId])
+  useEffect(() => {
+    if (user && users) {
+      getSuggestedUsers()
+    }
+  }, [user, users])
+
+
+  const getGreeting = () => {
+    const hour = new Date().getHours()
+    if (hour < 12) return 'Good morning'
+    if (hour < 18) return 'Good afternoon'
+    return 'Good evening'
+  }
+
+
+  if (loading) {
+    return (
+      <div className="dashboard-loading">
+        Loading dashboard...
+      </div>
+    )
+  }
+
+
   return (
-      <div className="dashboard-layout">
-         <DashboardSidebar />
-          <main className="dashboard-main">
-    <section className="dashboard-section">
-      <div className="container">
-        <div className="dashboard-header">
-          <div>
-            <p className="dashboard-label">
-              YOUR DASHBOARD
-            </p>
-
-            <h1 className="dashboard-title">
-              Good morning, <span>Alex.</span>
-            </h1>
-
-            <p className="dashboard-subtitle">
-              Here's what's happening with your skills and swaps.
-            </p>
-          </div>
-
-          <NavLink
-            to="/explore"
-            className="dashboard-main-btn"
-          >
-            Explore Skills
-            <span>→</span>
-          </NavLink>
-
-        </div>
-
-        <div className="row g-3 dashboard-overview">
-          <div className="col-md-4">
-            <div className="overview-card">
-              <div className="overview-top">
-                <span>01</span>
-                <span className="overview-icon">
-                  ↗
+    <div className="dashboard-layout">
+      <DashboardSidebar />
+      <main className="dashboard-main">
+        <div className="dashboard-container">
+          <section className="dashboard-hero">
+            <div className="dashboard-hero-content">
+              <h1 className="dashboard-title">
+                {getGreeting()},{' '}
+                <span>
+                  {user?.name}.
                 </span>
-              </div>
-              <div className="overview-content">
-                <strong>3</strong>
-                <div>
-                  <p>SKILLS I TEACH</p>
-                  <span>
-                    JavaScript, UI/UX, Excel
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+              </h1>
 
+              <p className="dashboard-hero-text">
+                Trade what you know for what you want to learn.
+                {user?.skillsToTeach?.length > 0
+                  ? ` You have ${user.skillsToTeach.length} skill${user.skillsToTeach.length > 1 ? 's' : ''} ready to share.`
+                  : ' Add skills to start sharing.'
+                }
+              </p>
 
-          <div className="col-md-4">
-            <div className="overview-card overview-sand">
-              <div className="overview-top">
-                <span>02</span>
-                <span className="overview-icon">
-                  +
-                </span>
-              </div>
+              <div className="dashboard-hero-actions">
+                <NavLink
+                  to="/explore"
+                  className="dashboard-primary-btn"
+                >
+                  Explore skills
+                </NavLink>
 
-              <div className="overview-content">
-                <strong>2</strong>
-                <div>
-                  <p>SKILLS I WANT</p>
-                  <span>
-                    Photography, Guitar
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-          <div className="col-md-4">
-            <div className="overview-card overview-teal">
-              <div className="overview-top">
-                <span>03</span>
-                <span className="overview-icon">
-                  ↔
-                </span>
-              </div>
-              <div className="overview-content">
-                <strong>2</strong>
-                <div>
-                  <p>PENDING REQUESTS</p>
-                  <span>
-                    Waiting for responses
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div className="row g-4 dashboard-content">
-          <div className="col-lg-7">
-            <div className="skills-panel">
-              <div className="panel-header">
-                <div>
-                  <p className="section-label">
-                    MY SKILLS
-                  </p>
-
-                  <h2>
-                    What I can teach
-                  </h2>
-                </div>
-
-                <NavLink to="/profile">
-                  Edit profile
+                <NavLink
+                  to="/profile"
+                  className="dashboard-secondary-btn"
+                >
+                  View my profile
                 </NavLink>
               </div>
+            </div>
 
 
-              <div className="skills-list">
-                <div className="skill-row">
-                  <div className="skill-symbol">
-                    &lt;/&gt;
-                  </div>
-                  <div className="skill-details">
-                    <h3>JavaScript</h3>
-                    <p>Web development</p>
-                  </div>
-                  <span className="skill-level">
-                    Intermediate
-                  </span>
-                </div>
+            <div className="dashboard-hero-visual">
+              <div
+                className="hero-blob"
+                aria-hidden="true"
+              ></div>
 
 
-                <div className="skill-row">
-                  <div className="skill-symbol symbol-coral">
-                    ✦
-                  </div>
-                  <div className="skill-details">
-                    <h3>UI / UX Design</h3>
-                    <p>Figma & interface design</p>
-                  </div>
+              <div className="hero-image-card">
 
-                  <span className="skill-level">
-                    Intermediate
-                  </span>
+                <img
+                  src="/dashboard-heroimg.png"
+                  alt="Two people swapping guitar and coding skills"
+                />
 
-                </div>
-
-
-                <div className="skill-row">
-                  <div className="skill-symbol symbol-sand">
-                    +
-                  </div>
-                  <div className="skill-details">
-                    <h3>Excel</h3>
-                    <p>Spreadsheets & formulas</p>
-                  </div>
-                  <span className="skill-level">
-                    Beginner
-                  </span>
-                </div>
               </div>
+
+
+              <div className="hero-floating-card hero-match-card">
+                <span
+                  className="floating-icon"
+                  aria-hidden="true"
+                >
+                  ↔
+                </span>
+
+                <div>
+
+                  <small>
+                    Good match
+                  </small>
+
+                  <strong>
+                    Guitar ↔ JavaScript
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <div className="hero-floating-card hero-skill-card">
+
+                <span
+                  className="floating-plus"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+
+                <div>
+
+                  <small>
+                    New skill
+                  </small>
+
+                  <strong>
+                    Photography
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          <section
+            className="dashboard-stats"
+            aria-label="Your summary"
+          >
+
+            <article className="stat-card stat-white">
+              <div
+                className="stat-icon"
+                aria-hidden="true"
+              >
+                ⌘
+              </div>
+
+              <div className="stat-content">
+                <span className="stat-number">
+                  {user?.skillsToTeach?.length || 0}
+                </span>
+
+                <h2>
+                  Skills I teach
+                </h2>
+
+                <p>
+                 {user?.skillsToTeach?.map(skill => skill.name).join(', ') ||
+  'No skills added'}
+                </p>
+              </div>
+            </article>
+
+
+            <article className="stat-card stat-sand">
+              <div
+                className="stat-icon"
+                aria-hidden="true"
+              >
+                ✦
+              </div>
+
+
+              <div className="stat-content">
+                <span className="stat-number">
+                  {user?.skillsToLearn?.length || 0}
+                </span>
+
+                <h2>
+                  Skills I want
+                </h2>
+
+                <p>
+
+                  {user?.skillsToLearn?.join(', ') ||
+                    'No skills added'}
+
+                </p>
+              </div>
+            </article>
+
+            <article className="stat-card stat-teal">
+              <div
+                className="stat-icon"
+                aria-hidden="true"
+              >
+                ↔
+              </div>
+
+              <div className="stat-content">
+                <span className="stat-number">
+                  2
+                </span>
+
+                <h2>
+                  Active requests
+                </h2>
+
+                <p>
+                  1 pending, 1 accepted
+                </p>
+              </div>
+            </article>
+
+            <article className="stat-card stat-coral">
+              <div
+                className="stat-icon"
+                aria-hidden="true"
+              >
+                ⏱
+              </div>
+
+
+              <div className="stat-content">
+                <span className="stat-number">
+                  {user?.credits || 0}
+                </span>
+                <h2>
+                  Time credits
+                </h2>
+                <p>
+                  Teach 1 hour, earn 1 hour
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <section className="dashboard-section-heading">
+            <h2>
+              People who could swap with you
+            </h2>
+
+            <NavLink to="/explore">
+              See everyone
+            </NavLink>
+
+          </section>
+          <div className="people-grid">
+            {suggestions?.slice(0, 3).map((person, index) => (
+              <PersonCard key={person.id} person={person} index={index} />
+            ))}
+          </div>
+          <section className="dashboard-bottom">
+            <div className="skills-panel">
+              <div className="panel-heading">
+                <h2>
+                  What I can share
+                </h2>
+
+                <NavLink to="/profile">
+                  Edit skills
+                </NavLink>
+
+              </div>
+
+
+              <ul className="large-skill-list">
+                {
+                 user?.skillsToTeach?.map(item => {
+                  const skillDataTeach = skills.find(skill => skill.name === item.name)
+                    return(
+                        <li className="large-skill" key={item.name}>
+                  <span
+                    className="skill-icon skill-icon-sand"
+                    aria-hidden="true"
+                  >
+                    &lt;/&gt;
+                  </span>
+
+                  <div>
+                    <h3>
+                      {item.name || 'No skill added'}
+                    </h3>
+
+                    <p>
+                      {skillDataTeach?.category || 'Other'}
+                    </p>
+                  </div>
+
+                  <span className="level">
+                    <span
+                      className="level-meter"
+                      aria-hidden="true"
+                    >
+
+                      <i className="on"></i>
+                      <i className="on"></i>
+                      <i></i>
+
+                    </span>
+
+                    {item.level}
+
+                  </span>
+
+                </li>
+                    )
+})
+                   
+                }
+
+              </ul>
 
 
               <NavLink
                 to="/profile"
-                className="add-skill-link"
+                className="add-skill"
               >
-                + Add another skill
+                Add another skill
               </NavLink>
 
             </div>
 
-          </div>
 
-          <div className="col-lg-5">
+
             <div className="learn-panel">
-              <div className="panel-header">
-                <div>
-                  <p className="section-label">
-                    I WANT TO LEARN
-                  </p>
-                  <h2>
-                    Skills I'm looking for
-                  </h2>
-                </div>
-              </div>
+              <h2>
+                What I want to learn
+              </h2>
 
-
-              <div className="learn-list">
-                <div className="learn-item">
-                  <span className="learn-number">
-                    01
-                  </span>
+              <ul className="learn-list">
+                {user?.skillsToLearn?.map(item => {
+                  const skillDataLearn = skills.find(skill => skill.name === item)
+                  
+                 return (
+                   <li className="learn-item" key={item}>
                   <div>
-                    <h3>Photography</h3>
-                    <p>Creative</p>
+                    <h3>
+                      {item || 'No skill added'}
+                    </h3>
+
+                    <p>
+                      {skillDataLearn?.category || 'Other'}
+                    </p>
+
                   </div>
-                  <span className="learn-arrow">
-                    →
-                  </span>
-                </div>
 
 
-                <div className="learn-item">
-                  <span className="learn-number">
-                    02
-                  </span>
-                  <div>
-                    <h3>Guitar</h3>
-                    <p>Music</p>
-                  </div>
-                  <span className="learn-arrow">
-                    →
-                  </span>
-                </div>
+                  <NavLink
+                    to="/explore"
+                    className="learn-go"
+                  >
+                    Find
+                  </NavLink>
+
+                </li>
+                 )
+})}
+                
+
+              </ul>
+
+            </div>
 
 
-                <div className="learn-item">
-                  <span className="learn-number">
-                    03
-                  </span>
-                  <div>
-                    <h3>Spanish</h3>
-                    <p>Language</p>
-                  </div>
-                  <span className="learn-arrow">
-                    →
-                  </span>
-                </div>
-              </div>
+          </section>
 
+          <section className="recent-section">
+            <div className="dashboard-section-heading">
+              <h2>
+                Swap requests
+              </h2>
 
-              <NavLink
-                to="/explore"
-                className="learn-btn"
-              >
-                Find someone to teach you
-                <span>→</span>
+              <NavLink to="/requests">
+                See all requests
               </NavLink>
 
             </div>
 
-          </div>
-
-        </div>
-
-
-        <div className="dashboard-heading">
-          <div>
-            <p className="section-label">
-              DISCOVER
-            </p>
-
-            <h2>
-              People you might learn from
-            </h2>
-          </div>
-
-          <NavLink to="/explore">
-            View all →
-          </NavLink>
-
-        </div>
-
-
-        <div className="row g-4">
-          <div className="col-lg-4 col-md-6">
-            <div className="person-card">
-              <div className="person-header">
-                <div className="person-avatar">
+            <div className="requests-panel">
+              <div className="request-row">
+                <div className="avatar avatar-teal">
                   AS
                 </div>
-                <span>
-                  MATCH
+
+
+                <div className="request-info">
+                  <h3>
+                    Asha Menon
+                  </h3>
+
+                  <p>
+                    Wants to swap skills with you
+                  </p>
+
+                </div>
+
+
+                <div className="request-swap">
+
+                  <span>
+                    Guitar
+                  </span>
+
+                  <strong aria-hidden="true">
+                    ↔
+                  </strong>
+
+                  <span>
+                    JavaScript
+                  </span>
+
+                </div>
+
+
+                <span className="request-status pending">
+                  Pending
                 </span>
-              </div>
 
-              <h3>
-                Asha Menon
-              </h3>
-
-              <p className="person-location">
-                Kochi, Kerala
-              </p>
-
-
-              <div className="person-swap">
-                <div>
-                  <small>TEACHES</small>
-                  <strong>Guitar</strong>
-                </div>
-                <span>↔</span>
-                <div>
-                  <small>WANTS</small>
-                  <strong>JavaScript</strong>
-                </div>
               </div>
 
 
-              <button className="person-btn">
-                View Profile →
-              </button>
-            </div>
-          </div>
 
+              <div className="request-row">
 
-          <div className="col-lg-4 col-md-6">
-            <div className="person-card person-coral">
-              <div className="person-header">
-                <div className="person-avatar avatar-coral">
+                <div className="avatar avatar-coral">
                   RM
                 </div>
-                <span>
-                  NEW
-                </span>
-              </div>
-              <h3>
-                Rahul Mathew
-              </h3>
-
-              <p className="person-location">
-                Bengaluru, India
-              </p>
 
 
-              <div className="person-swap">
-                <div>
-                  <small>TEACHES</small>
-                  <strong>Photography</strong>
+                <div className="request-info">
+
+                  <h3>
+                    Rahul Mathew
+                  </h3>
+
+                  <p>
+                    Accepted your swap request
+                  </p>
+
                 </div>
-                <span>↔</span>
-                <div>
-                  <small>WANTS</small>
-                  <strong>UI / UX</strong>
+
+
+                <div className="request-swap">
+
+                  <span>
+                    Photography
+                  </span>
+
+                  <strong aria-hidden="true">
+                    ↔
+                  </strong>
+
+                  <span>
+                    UI / UX
+                  </span>
+
                 </div>
-              </div>
 
 
-              <button className="person-btn">
-                View Profile →
-              </button>
-            </div>
-          </div>
-
-
-          <div className="col-lg-4 col-md-6">
-            <div className="person-card person-sand">
-              <div className="person-header">
-                <div className="person-avatar avatar-sand">
-                  KS
-                </div>
-                <span>
-                  MATCH
+                <span className="request-status accepted">
+                  Accepted
                 </span>
 
               </div>
 
-              <h3>
-                Keerthi Shah
-              </h3>
-
-              <p className="person-location">
-                Mumbai, India
-              </p>
-
-
-              <div className="person-swap">
-                <div>
-                  <small>TEACHES</small>
-                  <strong>Spanish</strong>
-                </div>
-
-                <span>↔</span>
-
-                <div>
-                  <small>WANTS</small>
-                  <strong>Excel</strong>
-                </div>
-
-              </div>
-
-
-              <button className="person-btn">
-                View Profile →
-              </button>
 
             </div>
 
-          </div>
+          </section>
+
 
         </div>
 
+      </main>
 
-        <div className="dashboard-heading request-heading">
-          <div>
-            <p className="section-label">
-              RECENT ACTIVITY
-            </p>
-
-            <h2>
-              Swap requests
-            </h2>
-          </div>
-
-          <NavLink to="/requests">
-            View all →
-          </NavLink>
-
-        </div>
-
-
-        <div className="requests-panel">
-          <div className="request-row">
-            <div className="request-avatar">
-              AS
-            </div>
-            <div className="request-info">
-              <h3>
-                Asha Menon
-              </h3>
-
-              <p>
-                Wants to exchange skills with you
-              </p>
-            </div>
-
-            <div className="request-swap">
-              <span>Guitar</span>
-              <strong>↔</strong>
-              <span>JavaScript</span>
-            </div>
-
-            <span className="request-status pending">
-              Pending
-            </span>
-
-          </div>
-
-
-          <div className="request-row">
-
-            <div className="request-avatar avatar-coral">
-              RM
-            </div>
-
-            <div className="request-info">
-              <h3>
-                Rahul Mathew
-              </h3>
-
-              <p>
-                Your swap request was accepted
-              </p>
-            </div>
-
-            <div className="request-swap">
-              <span>Photography</span>
-              <strong>↔</strong>
-              <span>UI / UX</span>
-            </div>
-
-            <span className="request-status accepted">
-              Accepted
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-    </main>
     </div>
+
   )
 }
 

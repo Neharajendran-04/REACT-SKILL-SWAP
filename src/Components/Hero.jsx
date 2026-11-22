@@ -151,15 +151,15 @@ function Hero() {
 
 
               {/* Skill Chips */}
-              <span className="skill-chip chip-ui">
+              <span className="hero-skill-chip chip-ui">
                 UI Design
               </span>
 
-              <span className="skill-chip chip-photo">
+              <span className="hero-skill-chip chip-photo">
                 Photography
               </span>
 
-              <span className="skill-chip chip-language">
+              <span className="hero-skill-chip chip-language">
                 Languages
               </span>
 
