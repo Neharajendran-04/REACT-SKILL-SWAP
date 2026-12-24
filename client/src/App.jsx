@@ -10,6 +10,7 @@ import Requests from './Pages/Requests'
 import Dashboard from './Pages/Dashboard'
 import Profile from './Pages/Profile'
 import UserProfile from './Pages/UserProfile'
+import PageNotFound from './Pages/Pnf'
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
         <Route path='/explore' element={<Explore />} />
         <Route path='/requests' element={<Requests />} />
         <Route path="/user/:userId" element={<UserProfile />} />
+        <Route path="/*" element={<PageNotFound />} />
       </Routes>
       <ToastContainer
         position="top-right"
