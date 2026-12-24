@@ -1,0 +1,466 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Alex Thomas",
+      "email": "alex@example.com",
+      "password": "123456",
+      "credits": 0,
+      "location": "Kochi, Kerala",
+      "bio": "Frontend developer who enjoys learning and sharing skills.",
+      "skillsToTeach": [
+        {
+          "name": "JavaScript",
+          "level": "Intermediate"
+        },
+        {
+          "name": "UI/UX Design",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Excel",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Photo Editing",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "Photography",
+        "Guitar",
+        "Spanish"
+      ],
+      "availability": "Evenings & weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "2",
+      "name": "Asha Menon",
+      "email": "asha@example.com",
+      "password": "123456",
+      "credits": 0,
+      "location": "Kochi, Kerala",
+      "bio": "Photographer who loves helping others learn creative skills.",
+      "skillsToTeach": [
+        {
+          "name": "Photography",
+          "level": "Advanced"
+        },
+        {
+          "name": "Photo Editing",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "JavaScript",
+        "Web Development"
+      ],
+      "availability": "Weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "3",
+      "name": "Rahul Mathew",
+      "email": "rahul@example.com",
+      "password": "123456",
+      "credits": 0,
+      "location": "Ernakulam, Kerala",
+      "bio": "Guitarist who builds websites in his free time.",
+      "skillsToTeach": [
+        {
+          "name": "Guitar",
+          "level": "Advanced"
+        },
+        {
+          "name": "Web Development",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "JavaScript",
+        "Excel"
+      ],
+      "availability": "Evenings",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "4",
+      "name": "Keerthi Shah",
+      "email": "keerthi@example.com",
+      "password": "123456",
+      "credits": 0,
+      "location": "Thrissur, Kerala",
+      "bio": "Designer and music lover interested in new technologies.",
+      "skillsToTeach": [
+        {
+          "name": "UI/UX Design",
+          "level": "Advanced"
+        },
+        {
+          "name": "Guitar",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "JavaScript",
+        "Spanish"
+      ],
+      "availability": "Weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "5",
+      "name": "Nikhil Raj",
+      "email": "nikhil@example.com",
+      "password": "123456",
+      "credits": 0,
+      "location": "Kozhikode, Kerala",
+      "bio": "Web developer who enjoys helping beginners.",
+      "skillsToTeach": [
+        {
+          "name": "Web Development",
+          "level": "Advanced"
+        },
+        {
+          "name": "JavaScript",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "Photography",
+        "UI/UX Design"
+      ],
+      "availability": "Evenings & weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "6",
+      "name": "Meera Joseph",
+      "email": "meera@example.com",
+      "password": "123456",
+      "credits": 0,
+      "location": "Kottayam, Kerala",
+      "bio": "Photographer who also teaches design basics.",
+      "skillsToTeach": [
+        {
+          "name": "Photography",
+          "level": "Advanced"
+        },
+        {
+          "name": "UI/UX Design",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "Excel",
+        "Web Development"
+      ],
+      "availability": "Weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "kN3HpUD728U",
+      "name": "Megha",
+      "email": "megha@example.com",
+      "password": "Megha123",
+      "credits": 0,
+      "location": "Kochi, Kerala",
+      "bio": "Learning design to make better websites.",
+      "skillsToTeach": [
+        {
+          "name": "Web Development",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "UI/UX Design"
+      ],
+      "availability": "Evenings",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "PSmoQDPh0zw",
+      "name": "Naina",
+      "email": "naina@example.com",
+      "password": "Naina123",
+      "credits": 0,
+      "location": "Thrissur, Kerala",
+      "bio": "Guitar player and Spanish learner turned tutor.",
+      "skillsToTeach": [
+        {
+          "name": "Guitar",
+          "level": "Advanced"
+        },
+        {
+          "name": "Spanish",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "Photo Editing"
+      ],
+      "availability": "Weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "MJVLpcwCAf4",
+      "name": "Emma John",
+      "email": "emma@example.com",
+      "password": "emma1234",
+      "credits": 0,
+      "location": "Kannur, Kerala",
+      "bio": "Language lover who enjoys conversation practice.",
+      "skillsToTeach": [
+        {
+          "name": "Spanish",
+          "level": "Advanced"
+        }
+      ],
+      "skillsToLearn": [
+        "Photo Editing"
+      ],
+      "availability": "Evenings",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "hqjAADtLtx8",
+      "name": "Divina",
+      "email": "divina@example.com",
+      "password": "divina123",
+      "credits": 0,
+      "location": "Kochi, Kerala",
+      "bio": "Creative who enjoys editing and photography.",
+      "skillsToTeach": [
+        {
+          "name": "Photo Editing",
+          "level": "Advanced"
+        },
+        {
+          "name": "Photography",
+          "level": "Intermediate"
+        }
+      ],
+      "skillsToLearn": [
+        "Web Development",
+        "Spanish"
+      ],
+      "availability": "Weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "rDkIfS32su0",
+      "name": "Gouri Menon",
+      "email": "gouri@example.com",
+      "password": "Gouri123",
+      "credits": 0,
+      "location": "Malappuram, Kerala",
+      "bio": "JavaScript developer picking up photography.",
+      "skillsToTeach": [
+        {
+          "name": "JavaScript",
+          "level": "Advanced"
+        },
+        {
+          "name": "Web Development",
+          "level": "Beginner"
+        }
+      ],
+      "skillsToLearn": [
+        "Photography",
+        "Photo Editing"
+      ],
+      "availability": "Evenings",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "id": "xmKbZM6CBiI",
+      "name": "Neeraja Mathew",
+      "email": "neeraja@example.com",
+      "password": "Neeraja123",
+      "credits": 0,
+      "location": "Idukki, Kerala",
+      "bio": "Curious maker who likes speaking and 3D art.",
+      "skillsToTeach": [
+        {
+          "name": "3D Modelling",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Public Speaking",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Photography",
+          "level": "Advanced"
+        }
+      ],
+      "skillsToLearn": [
+        "UI/UX Design",
+        "Guitar"
+      ],
+      "availability": "Weekends",
+      "profileImage": "",
+      "coverImage": ""
+    },
+    {
+      "name": "Tessa",
+      "email": "tessa@gmail.com",
+      "password": "tessa123",
+      "credits": 0,
+      "profileImage": "https://res.cloudinary.com/ub2zzewy/image/upload/v1798092553/slbl9gaufkbcrzquliao.png",
+      "coverImage": "",
+      "id": "v6eBfHmUJdQ",
+      "location": "Kochi",
+      "bio": "",
+      "skillsToTeach": [
+        {
+          "name": "UI/UX Design",
+          "level": "Intermediate"
+        },
+        {
+          "name": "JavaScript",
+          "level": "Intermediate"
+        },
+        {
+          "name": "Photo Editing",
+          "level": "Beginner"
+        }
+      ],
+      "skillsToLearn": [
+        "Spanish",
+        "Photography"
+      ],
+      "availability": ""
+    }
+  ],
+  "skills": [
+    {
+      "id": "1",
+      "name": "JavaScript",
+      "category": "Programming"
+    },
+    {
+      "id": "2",
+      "name": "Web Development",
+      "category": "Programming"
+    },
+    {
+      "id": "3",
+      "name": "UI/UX Design",
+      "category": "Design"
+    },
+    {
+      "id": "4",
+      "name": "Photography",
+      "category": "Creative"
+    },
+    {
+      "id": "5",
+      "name": "Photo Editing",
+      "category": "Creative"
+    },
+    {
+      "id": "6",
+      "name": "Guitar",
+      "category": "Music"
+    },
+    {
+      "id": "7",
+      "name": "Spanish",
+      "category": "Languages"
+    },
+    {
+      "id": "8",
+      "name": "Excel",
+      "category": "Business"
+    },
+    {
+      "id": "9",
+      "name": "3D Modelling",
+      "category": "Creative"
+    },
+    {
+      "id": "10",
+      "name": "Public Speaking",
+      "category": "Communication"
+    }
+  ],
+  "requests": [
+    {
+      "id": "1",
+      "fromUserId": "2",
+      "toUserId": "1",
+      "skillOffered": "Photography",
+      "skillWanted": "JavaScript",
+      "status": "accepted",
+      "createdAt": "2026-12-15T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "fromUserId": "4",
+      "toUserId": "1",
+      "skillOffered": "Guitar",
+      "skillWanted": "JavaScript",
+      "status": "accepted",
+      "createdAt": "2026-12-20T10:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "fromUserId": "1",
+      "toUserId": "3",
+      "skillOffered": "JavaScript",
+      "skillWanted": "Guitar",
+      "status": "accepted",
+      "createdAt": "2026-12-16T10:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "fromUserId": "1",
+      "toUserId": "6",
+      "skillOffered": "Excel",
+      "skillWanted": "Photography",
+      "status": "pending",
+      "createdAt": "2026-12-21T10:00:00.000Z"
+    },
+    {
+      "fromUserId": "MJVLpcwCAf4",
+      "toUserId": "1",
+      "skillOffered": "Spanish",
+      "skillWanted": "Photo Editing",
+      "status": "accepted",
+      "createdAt": "2026-12-22T12:52:43.379Z",
+      "id": "vTHgRZ9YHKY"
+    },
+    {
+      "fromUserId": "xmKbZM6CBiI",
+      "toUserId": "1",
+      "skillOffered": "Photography",
+      "skillWanted": "UI/UX Design",
+      "status": "accepted",
+      "createdAt": "2026-12-22T12:59:05.706Z",
+      "id": "q2dAonE4F2g"
+    },
+    {
+      "fromUserId": "v6eBfHmUJdQ",
+      "toUserId": "2",
+      "skillOffered": "JavaScript",
+      "skillWanted": "Photography",
+      "status": "accepted",
+      "createdAt": "2026-12-24T06:08:34.555Z",
+      "id": "UDkMcDuFzYs"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

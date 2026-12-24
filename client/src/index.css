@@ -1,0 +1,160 @@
+
+@import "tailwindcss";
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  opacity: 0;
+  animation: heroFadeUp 0.8s ease-out forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.15s;
+}
+
+.hero-delay-2 {
+  animation-delay: 0.3s;
+}
+
+.hero-delay-3 {
+  animation-delay: 0.45s;
+}
+
+.hero-delay-4 {
+  animation-delay: 0.6s;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-float-1 {
+  animation: heroFloat 4s ease-in-out 1.2s infinite;
+}
+
+.hero-float-2 {
+  animation: heroFloat 4.8s ease-in-out 1.5s infinite;
+}
+
+.hero-float-3 {
+  animation: heroFloat 4.3s ease-in-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hero-float-1,
+  .hero-float-2,
+  .hero-float-3 {
+    animation: none;
+  }
+}
+
+
+@keyframes skillFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-120px) rotate(-8deg) scale(0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(12px) rotate(2deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skillFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(120px) rotate(8deg) scale(0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-12px) rotate(-2deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skillFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-120px) rotate(6deg) scale(0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(12px) rotate(-2deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skillFromBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(120px) rotate(-6deg) scale(0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-12px) rotate(2deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skill-card-enter {
+  animation-duration: 850ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.skill-from-left {
+  animation-name: skillFromLeft;
+}
+
+.skill-from-right {
+  animation-name: skillFromRight;
+}
+
+.skill-from-top {
+  animation-name: skillFromTop;
+}
+
+.skill-from-bottom {
+  animation-name: skillFromBottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
