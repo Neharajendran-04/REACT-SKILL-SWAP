@@ -1,4 +1,4 @@
-# SkillSwap – Share Skills, Learn Together
+# SkillSwap 
 
 SkillSwap is a skill-sharing platform where users can connect with others, exchange knowledge, and learn new skills through mutual skill matching.
 
