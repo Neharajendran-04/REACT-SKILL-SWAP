@@ -62,7 +62,6 @@ SkillSwap/
 
 
 ## Note
-
-SkillSwap is a portfolio project built using React and JSON Server. JSON Server is used to provide REST API functionality and demonstrate frontend-backend interaction.
+SkillSwap is a learning project built using React and JSON Server. It was developed to practise React concepts, API integration, CRUD operations, and frontend-backend interaction while building a skill-sharing platform.
 
 It is a learning and demonstration project, not a production-ready application.
