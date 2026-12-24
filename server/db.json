@@ -3,7 +3,7 @@
     {
       "id": "1",
       "name": "Alex Thomas",
-      "email": "alex@example.com",
+      "email": "alex@gmail.com",
       "password": "123456",
       "credits": 0,
       "location": "Kochi, Kerala",
@@ -38,7 +38,7 @@
     {
       "id": "2",
       "name": "Asha Menon",
-      "email": "asha@example.com",
+      "email": "asha@gmail.com",
       "password": "123456",
       "credits": 0,
       "location": "Kochi, Kerala",
@@ -64,7 +64,7 @@
     {
       "id": "3",
       "name": "Rahul Mathew",
-      "email": "rahul@example.com",
+      "email": "rahul@gmail.com",
       "password": "123456",
       "credits": 0,
       "location": "Ernakulam, Kerala",
@@ -90,7 +90,7 @@
     {
       "id": "4",
       "name": "Keerthi Shah",
-      "email": "keerthi@example.com",
+      "email": "keerthi@gmail.com",
       "password": "123456",
       "credits": 0,
       "location": "Thrissur, Kerala",
@@ -116,7 +116,7 @@
     {
       "id": "5",
       "name": "Nikhil Raj",
-      "email": "nikhil@example.com",
+      "email": "nikhil@gmail.com",
       "password": "123456",
       "credits": 0,
       "location": "Kozhikode, Kerala",
@@ -142,7 +142,7 @@
     {
       "id": "6",
       "name": "Meera Joseph",
-      "email": "meera@example.com",
+      "email": "meera@gmail.com",
       "password": "123456",
       "credits": 0,
       "location": "Kottayam, Kerala",
@@ -168,7 +168,7 @@
     {
       "id": "kN3HpUD728U",
       "name": "Megha",
-      "email": "megha@example.com",
+      "email": "megha@gmail.com",
       "password": "Megha123",
       "credits": 0,
       "location": "Kochi, Kerala",
@@ -189,7 +189,7 @@
     {
       "id": "PSmoQDPh0zw",
       "name": "Naina",
-      "email": "naina@example.com",
+      "email": "naina@gmail.com",
       "password": "Naina123",
       "credits": 0,
       "location": "Thrissur, Kerala",
@@ -214,7 +214,7 @@
     {
       "id": "MJVLpcwCAf4",
       "name": "Emma John",
-      "email": "emma@example.com",
+      "email": "emma@egmail.com",
       "password": "emma1234",
       "credits": 0,
       "location": "Kannur, Kerala",
@@ -261,7 +261,7 @@
     {
       "id": "rDkIfS32su0",
       "name": "Gouri Menon",
-      "email": "gouri@example.com",
+      "email": "gouri@gmail.com",
       "password": "Gouri123",
       "credits": 0,
       "location": "Malappuram, Kerala",
@@ -287,7 +287,7 @@
     {
       "id": "xmKbZM6CBiI",
       "name": "Neeraja Mathew",
-      "email": "neeraja@example.com",
+      "email": "neeraja@gmail.com",
       "password": "Neeraja123",
       "credits": 0,
       "location": "Idukki, Kerala",
