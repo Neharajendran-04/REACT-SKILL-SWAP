@@ -367,7 +367,7 @@ function Profile() {
     return (
       <div className="flex min-h-screen bg-[#F8F7F2]">
         <DashboardSidebar />
-        <main className="flex min-w-0 flex-1 items-center justify-center">
+        <main className="flex min-w-0 flex-1 items-center justify-center pb-24">
           <div className="text-sm font-medium text-[#174C4F]">
             Loading your profile...
           </div>
@@ -380,7 +380,7 @@ function Profile() {
     <div className="flex min-h-screen bg-[#F8F7F2]">
       <DashboardSidebar />
 
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 pb-28">
         <div className="relative h-[300px] overflow-hidden bg-[#174C4F] max-[650px]:h-[220px]">
           <img
             src={user?.coverImage || '/profile-cover.png'}
@@ -407,8 +407,7 @@ function Profile() {
           </button>
         </div>
 
-        <div className="mx-auto w-full max-w-[1450px] px-[60px] pb-16 max-[1100px]:px-[35px] max-[650px]:px-5">
-          <section className="relative -mt-[75px] mb-10 rounded-[24px] border border-[#EAE5DB] bg-white p-7 shadow-[0_15px_45px_rgba(23,76,79,0.07)] max-[650px]:p-5">
+<div className="mx-auto w-full max-w-[1450px] px-[60px] pb-16 max-[1100px]:px-[35px] max-[650px]:px-5 max-[767px]:pb-28">          <section className="relative -mt-[75px] mb-10 rounded-[24px] border border-[#EAE5DB] bg-white p-7 shadow-[0_15px_45px_rgba(23,76,79,0.07)] max-[650px]:p-5">
             <div className="flex items-end justify-between gap-6 max-[800px]:flex-col max-[800px]:items-start">
               <div className="flex items-end gap-6 max-[650px]:flex-col max-[650px]:items-start max-[650px]:gap-4">
                 <div className="relative -mt-[95px] shrink-0 max-[650px]:-mt-[80px]">

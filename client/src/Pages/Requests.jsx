@@ -224,7 +224,7 @@ function Requests() {
     return (
       <div className="flex min-h-screen bg-[#F9F7F2]">
         <DashboardSidebar />
-        <main className="flex flex-1 items-center justify-center text-[#174C4F] font-semibold">
+       <main className="flex flex-1 items-center justify-center text-[#174C4F] font-semibold">
           Loading requests...
         </main>
       </div>
@@ -235,7 +235,7 @@ function Requests() {
     <div className="flex min-h-screen bg-[#F9F7F2]">
       <DashboardSidebar />
 
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 max-[767px]:pb-28">
         <section className="min-h-screen bg-[#F9F7F2] py-8 max-[767px]:py-4">
           <div className="mx-auto w-[90%] max-w-[1140px] max-[991px]:w-[92%]">
 

@@ -163,8 +163,8 @@ function Dashboard() {
     <div className="min-h-screen flex bg-[#F9F7F2] text-[#174C4F]">
       <DashboardSidebar />
 
-      <main className="flex-1 min-w-0">
-        <div className="mx-auto w-[92%] max-w-[1150px] space-y-8 py-8">
+    <main className="flex-1 min-w-0 pb-4 max-[767px]:pb-28">
+        <div className="mx-auto w-[92%] max-w-[1150px] space-y-8 py-8 max-[767px]:w-[94%] max-[767px]:space-y-6 max-[767px]:py-5">
 
           <section className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#174C4F] p-8 text-white max-[576px]:p-5">
             <div className="flex-1 basis-[280px]">

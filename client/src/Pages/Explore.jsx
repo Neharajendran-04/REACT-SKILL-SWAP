@@ -90,7 +90,7 @@ function Explore() {
       <div className="flex-1 min-w-0">
         {!userId && <Header />}
 
-        <main className="min-h-screen bg-[#F8F5EF]">
+        <main className="min-h-screen bg-[#F8F5EF] pb-4 max-[767px]:pb-28">
           <section className="relative overflow-hidden bg-[#174C4F] text-[#F9F7F2]">
             <div
               aria-hidden="true"
@@ -144,7 +144,7 @@ function Explore() {
             </div>
           </section>
 
-          <section className="py-12 pb-20 max-[767px]:py-10">
+          <section className="py-12 pb-20 max-[767px]:py-10 max-[767px]:pb-8">
             <div className="w-[90%] max-w-[1140px] mx-auto max-[991px]:w-[92%]">
               <div className="mb-[3.2rem] max-[767px]:mb-10">
                 <div className="w-full flex items-center px-4 py-[0.95rem] border-b-2 border-[rgba(23,76,79,0.2)] transition-colors duration-200 focus-within:border-[#E58B73]">
